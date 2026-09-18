@@ -163,17 +163,6 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Open Jupyter
-
-```bash
-jupyter notebook
-```
-
-Then run:
-
-```text
-notebooks/01_phase1_data_acquisition.ipynb
-```
 
 ## Current Project Status
 
@@ -183,11 +172,7 @@ notebooks/01_phase1_data_acquisition.ipynb
 - [ ] Phase 4 — Model Building, Training, and Evaluation
 - [ ] Phase 5 — Analysis, Interpretation, and Final Reporting
 
-## Next Phase
 
-Phase 2 will focus on Arabic text preprocessing and exploratory data analysis.
-
-The raw dataset will remain unchanged. Any additional transformed or cleaned datasets will be stored under `data/processed/`.
 
 ## References
 
