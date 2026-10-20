@@ -1,0 +1,7 @@
+check,count
+Null values,0
+Empty strings,0
+Whitespace-only,0
+Duplicate source rows,0
+Human/AI label conflicts,0
+Punctuation-only records,4
