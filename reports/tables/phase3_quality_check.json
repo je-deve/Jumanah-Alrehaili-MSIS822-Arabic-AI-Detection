@@ -1,0 +1,23 @@
+{
+  "total_records_phase2": 12870,
+  "invalid_records_excluded": 4,
+  "extracted_valid_texts": 12866,
+  "features": {
+    "f4_whitespace_ratio": 4,
+    "f26_comma_count": 26,
+    "f48_verb_count": 48,
+    "f70_first_person_count": 70,
+    "f92_emotional_valence": 92
+  },
+  "valence_missing_rows": 0,
+  "mean_valence_token_coverage_train": 0.4976282883384133,
+  "split_counts": {
+    "train": 8995,
+    "validation": 1941,
+    "test": 1930
+  },
+  "data_hash": "b76292bffc49190a0114eb942e35d1ba85bd63041c4ce7da6abddf4edbd11245",
+  "lexicon_hash": "18ac0272d7e90f6fc9ee0f8bd6810aeb13e8dd09d9a33f5810b87ec6e3338028",
+  "test_not_used_for_feature_selection": true,
+  "note": "F92 based on translated Arabic NRC lexicon; NaN when no words match"
+}

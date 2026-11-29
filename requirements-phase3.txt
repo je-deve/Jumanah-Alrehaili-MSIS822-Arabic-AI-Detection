@@ -1,2 +1,0 @@
--r requirements.txt
-stanza>=1.9,<2.0

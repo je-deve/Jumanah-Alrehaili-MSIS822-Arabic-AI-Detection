@@ -1,17 +1,26 @@
-# Python files
+# Python / Jupyter
 .venv/
 venv/
 __pycache__/
-.pytest_cache/
 .ipynb_checkpoints/
 *.pyc
 .DS_Store
-# Generated data; keep EDA reports and charts in GitHub
+.env*
+
+# Generated data (recreated by python -m src.main)
 data/processed/*.parquet
 data/processed/*.csv.gz
+data/processed/*.json
+data/processed/representations/
+# The final Phase 3 feature table is kept (small, numeric)
+!data/processed/phase3_five_features.csv.gz
+
+# Trained models
 models/*.pkl
 models/*.joblib
-# External models and lexicons
+
+# NRC VAD lexicon: licensed for research use, no redistribution
+data/external/NRC-VAD-Lexicon*.zip
+data/external/*.part
 data/external/arabic_valence_lexicon.csv
-*.env
-.env*
+data/external/valence_source_metadata.json

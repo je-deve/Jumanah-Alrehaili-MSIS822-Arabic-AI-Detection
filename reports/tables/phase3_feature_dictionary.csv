@@ -1,0 +1,6 @@
+feature,index,source
+f4_whitespace_ratio,4,original text
+f26_comma_count,26,original text
+f48_verb_count,48,Stanza POS
+f70_first_person_count,70,Stanza Person=1
+f92_emotional_valence,92,NRC VAD v1 Arabic translation

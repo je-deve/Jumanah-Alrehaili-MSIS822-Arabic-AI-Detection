@@ -1,0 +1,9 @@
+{
+  "description": "TF-IDF unigram/bigram on ISRI-stemmed text",
+  "fit": "train only",
+  "max_features": 10000,
+  "min_df": 2,
+  "vocabulary_size": 10000,
+  "train_rows": 8995,
+  "test_not_used_for_fit": true
+}

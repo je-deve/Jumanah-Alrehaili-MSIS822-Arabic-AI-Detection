@@ -1,0 +1,5 @@
+,valence_matched_tokens,valence_matched_tokens,valence_matched_tokens,valence_matched_tokens,arabic_word_count,arabic_word_count,arabic_word_count,arabic_word_count,valence_coverage,valence_coverage,valence_coverage,valence_coverage
+,mean,median,min,max,mean,median,min,max,mean,median,min,max
+label,,,,,,,,,,,,
+AI,61.87757087270706,61.0,13,1476,121.21289605336298,122.0,34,2354,0.5123491843379441,0.5141272737640417,0.15294117647058825,0.7551020408163265
+Human,63.17176209005003,59.0,19,169,144.86603668704836,134.0,81,370,0.4387447043402904,0.4380952380952381,0.18627450980392157,0.6363636363636364

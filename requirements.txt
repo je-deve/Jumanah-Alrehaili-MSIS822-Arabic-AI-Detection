@@ -1,16 +1,26 @@
-# Python 3.11 packages
-# Install with setup_mac.sh.
+# Python 3.11
+# Phase 1-2: data, preprocessing, EDA
 datasets==3.6.0
 pyarrow==20.0.0
 pandas==2.2.3
 numpy==1.26.4
+scipy==1.17.1
 scikit-learn==1.5.2
+joblib==1.6.0
 nltk==3.9.1
 matplotlib==3.9.4
 wordcloud==1.9.4
 arabic-reshaper==3.0.0
 python-bidi==0.6.6
+# Phase 3: Stanza Arabic POS/morphology, AraBERT embeddings
+# torch 2.2.2 is the last release with wheels for Intel Macs (also works on Apple Silicon);
+# stanza 1.9.2 is the newest Stanza whose Arabic models load with torch 2.2.
+torch==2.2.2
+stanza==1.9.2
+transformers==4.46.3
+tokenizers==0.20.3
+# Notebooks
 nbformat==5.10.4
 notebook==7.4.5
 ipykernel==6.29.5
-pytest==8.3.5
+nbconvert==7.17.2

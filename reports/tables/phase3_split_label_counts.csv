@@ -1,0 +1,7 @@
+split,label,count
+test,AI,1544
+test,Human,386
+train,AI,7196
+train,Human,1799
+validation,AI,1552
+validation,Human,389
