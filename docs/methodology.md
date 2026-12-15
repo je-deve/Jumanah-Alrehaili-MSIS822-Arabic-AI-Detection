@@ -117,7 +117,7 @@ Phase 5 reads the 43 trained models and their test predictions.
 
 - **5.1 Comparison of all models.** Test macro F1 of every model with a 95% bootstrap interval: the 1,930 test texts are resampled 1,000 times with replacement, the same resamples for every model (Efron & Tibshirani, 1993). For each feature family I take the model with the best validation macro F1, so the test split does not choose it. Two models are compared with the exact McNemar test on the texts where only one of them is right (McNemar, 1947; Dietterich, 1998). I also count the errors two models share and the error rate per generator.
 - **5.2 Feature importance.** I examine Random Forest and a single decision tree on my five features and the SVM (RBF) on TF-IDF. For the tree: Gini importance and permutation importance (drop in validation macro F1, 20 repeats). The RBF SVM has no weight per word, so for each of the 100 most frequent validation words I set its TF-IDF value to 0 in the texts that contain it, normalize the row again, and measure the mean change of the SVM decision value (occlusion; Zeiler & Fergus, 2014). The logistic regression weight of the same word is shown for comparison.
-- **5.3** The final report and the presentation are in `reports/`.
+- **5.3** The [project presentation](../reports/presentations/MSIS822_FinalProject_4840148_JumanahAlrehaili.pptx) summarizes the methods and results.
 
 ### Phase 5 results
 

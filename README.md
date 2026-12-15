@@ -4,8 +4,6 @@ Student: Jumanah Alrehaili
 
 ![Pipeline](reports/figures/pipeline.png)
 
-[Flowchart index](docs/flowcharts/flowcharts.md) · [Source code diagrams](src/README.md) · [All diagrams in one PDF](docs/flowcharts/Flowcharts.pdf)
-
 **AI assistance.** I used Claude and ChatGPT (Codex) for coding, debugging, notebook edits and checks against the saved data and predictions.
 
 ## Review from Python
@@ -13,6 +11,12 @@ Student: Jumanah Alrehaili
 Run `python -m src.review` from the project root with NumPy and pandas. [review.py](src/review.py) reads the saved full experiment in `data/` and `reports/tables/`. It compares the three taggers on 20 training excerpts, summarizes the five features and embeddings, reproduces logistic probabilities and the paired confidence interval, and checks model errors and selected training steps. It runs offline without Jupyter, trained model files or a GPU.
 
 For the complete training workflow, start with [pipeline.py](src/pipeline.py). The setup and separate commands for morphology and loss curves are below.
+
+### Sample input and output
+
+[20 Arabic excerpts](data/external/morphology_examples.csv) include the manually marked verbs and first-person words. Compare each row by `source_row_id` and `generator` with [Stanza](reports/tables/counts_stanza.csv), [CAMeL MLE](reports/tables/counts_mle.csv) and [CAMeL BERT](reports/tables/counts_bert.csv).
+
+For example, the human excerpt from paper 26 contains one marked verb (تتناول) and no first-person words. The corresponding CAMeL BERT row gives `F48 = 1` and `F70 = 0`. For classification results, see the [test predictions](reports/tables/phase4_test_predictions.csv) and [confusion matrices](reports/tables/phase4_confusion_matrices.csv).
 
 ## Project scope
 
@@ -40,7 +44,7 @@ The dataset is [KFUPM-JRCAI/arabic-generated-abstracts](https://huggingface.co/d
   - all models compared on test with 95% bootstrap intervals and McNemar tests
   - shared errors between models and error rate per generator
   - feature importance for Random Forest and a single decision tree on the five features, plus the TF-IDF SVM
-  - final report and presentation
+  - comparison tables, error analysis and presentation
 
 ## My assigned features
 
@@ -98,7 +102,7 @@ The diagnostic curves show unweighted binary cross-entropy and classification er
 
 I chose the feedforward network on frozen AraBERT embeddings using validation macro F1. It mislabeled 7 of 386 human texts and 17 of 1,544 generated texts. Adding the five features reduced both validation and test macro F1. The paired 95% interval for the macro F1 gain from TF-IDF SVM to the network was 0.0081 to 0.0273, based on 2,000 resamples of whole papers.
 
-Final report: [`reports/MSIS822_final_report_Jumanah_Alrehaili.pdf`](reports/MSIS822_final_report_Jumanah_Alrehaili.pdf) (Word copy next to it). Presentation: [`reports/presentations/MSIS822_final_presentation_Jumanah_Alrehaili.pptx`](reports/presentations/MSIS822_final_presentation_Jumanah_Alrehaili.pptx), with speaker notes.
+[Project presentation with speaker notes](reports/presentations/MSIS822_FinalProject_4840148_JumanahAlrehaili.pptx) · [Source code guide](src/README.md) · [Sources by project step](docs/references/README.md)
 
 Method, definitions and limitations: [docs/methodology.md](docs/methodology.md). Column descriptions: [docs/data_dictionary.md](docs/data_dictionary.md).
 
@@ -145,16 +149,18 @@ Jumanah-Alrehaili-MSIS822-Arabic-AI-Detection/
 │       └── representations/   TF-IDF matrices and BERT vectors (Phase 3)
 ├── src/                       all the project code
 ├── notebooks/                 one notebook per phase (01 to 05)
-├── models/                    trained Phase 4 models
+├── models/                    Phase 4 models generated locally
 ├── reports/
 │   ├── tables/                result tables (CSV / JSON), named phaseN_*
 │   ├── figures/               figures (PNG), named phaseN_*
-│   ├── presentations/         final presentation
-│   └── MSIS822_final_report_Jumanah_Alrehaili.pdf / .docx
+│   ├── presentations/         project slides with speaker notes
+│   ├── Model_review.pdf       individual model diagnostics
+│   └── Decision_boundaries.pdf   decision plots
 └── docs/
+    ├── references/            sources linked to the code and notebooks
     ├── methodology.md         method of every phase, decisions and limitations
     ├── data_dictionary.md     every column, table and figure the project makes
-    └── flowcharts/            flowcharts of the phases
+    └── flowcharts/            flow_project.png, the five-phase overview (copied to reports/figures/pipeline.png)
 ```
 
 ### `src/` (code)
@@ -183,7 +189,7 @@ Jumanah-Alrehaili-MSIS822-Arabic-AI-Detection/
 | `04_phase4_modeling.ipynb` | logistic regression example, every validation comparison, the decision table, test results, error analysis, extra checks |
 | `05_phase5_analysis.ipynb` | all models with bootstrap intervals, one model per family, McNemar tests, errors by generator, Decision Tree and TF-IDF SVM importance |
 
-Each notebook calls the functions in `src/` and shows the saved tables and figures. Notebooks 4 and 5 read the saved results (`RUN = False`); set `RUN = True` to train again.
+Each notebook calls the functions in `src/` and shows the saved tables and figures. Notebook 4 runs training if `RUN = True` or its required outputs are missing. Notebook 5 uses saved models and predictions to repeat the analysis without retraining.
 
 ### `data/`
 
@@ -206,16 +212,16 @@ Each notebook calls the functions in `src/` and shows the saved tables and figur
 
 ### `models/`
 
-43 trained models, one file each: `phase4_<feature set>_<model>.joblib` (the preprocessing and the fitted model together). Feature sets: `stylometric` (my five features), `tfidf`, the five BERTs (`arabert`, `camelbert`, `arbert`, `arabicbert`, `xlmr`) and `stylometric_<bert>` (BERT + my five features). Models: `logistic_regression__gd` (my gradient descent), `svm__rbf`, `linear_svm`, `random_forest`, `gradient_boosting`, `decision_tree`, `knn`, `naive_bayes`, `feedforward_nn`. Not in Git (size); `python -m src.pipeline --phase 4` makes them again.
+43 trained models, one file each: `phase4_<feature set>_<model>.joblib` (the preprocessing and the fitted model together). Feature sets: `stylometric` (my five features), `tfidf`, the five BERTs (`arabert`, `camelbert`, `arbert`, `arabicbert`, `xlmr`) and `stylometric_<bert>` (BERT + my five features). Models: `logistic_regression__gd` (my gradient descent), `svm__rbf`, `linear_svm`, `random_forest`, `gradient_boosting`, `decision_tree`, `knn`, `naive_bayes`, `feedforward_nn`. The trained files stay local. After generating the Phase 3 representations, run `python -m src.pipeline --phase 4` to rebuild them.
 
 ### `reports/`
 
 | Path | What it has |
 |---|---|
-| `tables/` | 84 result tables, `phase1_*` to `phase5_*`; each one is described in [`docs/data_dictionary.md`](docs/data_dictionary.md) |
-| `figures/` | 42 figures, `phase1_*` to `phase5_*`, plus `pipeline.png` (the whole project); each one is described in [`docs/data_dictionary.md`](docs/data_dictionary.md) |
-| `presentations/MSIS822_final_presentation_Jumanah_Alrehaili.pptx` | final presentation, with speaker notes |
-| `MSIS822_final_report_Jumanah_Alrehaili.pdf`, `.docx` | final report |
+| `tables/` | 85 CSV and JSON files covering the five phases, including the tagger comparisons. See [`docs/data_dictionary.md`](docs/data_dictionary.md) |
+| `figures/` | 42 phase figures, the project overview and 43 model plots in `boundaries/`. See [`docs/data_dictionary.md`](docs/data_dictionary.md) |
+| `presentations/MSIS822_FinalProject_4840148_JumanahAlrehaili.pptx` | final presentation, with speaker notes |
+| `Model_review.pdf`, `Decision_boundaries.pdf` | Model diagnostics and decision plots |
 
 ### `docs/`
 
@@ -223,9 +229,14 @@ Each notebook calls the functions in `src/` and shows the saved tables and figur
 |---|---|
 | `methodology.md` | how each phase works, every decision and its rule, results and limitations |
 | `data_dictionary.md` | the dataset fields, the columns of every processed file, and every table and figure in `reports/` |
-| `flowcharts/flowcharts.md` | Index of notebook and source diagrams |
-| `flowcharts/charts.json`, `flowcharts/draw.py` | Editable flowcharts and the script that checks text bounds and exports PNG and PDF files |
+| `flowcharts/flow_project.png` | the five-phase overview that `plot_pipeline()` copies to `reports/figures/pipeline.png` |
 
+
+## Dependencies and data sources
+
+- [Python dependencies and versions](requirements.txt) and [Conda environment](environment.yml). CAMeL Tools runs in a separate environment as described above.
+- [Dataset](https://huggingface.co/datasets/KFUPM-JRCAI/arabic-generated-abstracts) and [method references](docs/references/README.md).
+- [Arabic stop words and MIT license](data/external/STOPWORDS_ATTRIBUTION.md). The NRC VAD lexicon and its extracted scores file stay outside Git.
 
 ## Sources of the code and methods
 
