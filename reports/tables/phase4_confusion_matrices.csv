@@ -1,0 +1,44 @@
+model,true_human_pred_human,true_human_pred_ai,true_ai_pred_human,true_ai_pred_ai
+Logistic Regression (GD) | stylometric,253,133,256,1288
+Decision Tree | stylometric,245,141,236,1308
+KNN | stylometric,144,242,65,1479
+SVM (RBF) | stylometric,261,125,284,1260
+Random Forest | stylometric,224,162,191,1353
+Gradient Boosting | stylometric,265,121,315,1229
+Naive Bayes | tfidf,353,33,27,1517
+Logistic Regression (GD) | tfidf,383,3,43,1501
+Linear SVM | tfidf,377,9,39,1505
+SVM (RBF) | tfidf,367,19,27,1517
+KNN | tfidf,80,306,7,1537
+Random Forest | tfidf,358,28,73,1471
+Feedforward NN | tfidf,376,10,39,1505
+Logistic Regression (GD) | arabert,383,3,20,1524
+SVM (RBF) | arabert,378,8,14,1530
+KNN | arabert,267,119,5,1539
+Feedforward NN | arabert,379,7,17,1527
+Logistic Regression (GD) | stylometric+arabert,383,3,19,1525
+Feedforward NN | stylometric+arabert,380,6,20,1524
+Logistic Regression (GD) | camelbert,380,6,21,1523
+SVM (RBF) | camelbert,375,11,14,1530
+KNN | camelbert,259,127,7,1537
+Feedforward NN | camelbert,378,8,21,1523
+Logistic Regression (GD) | stylometric+camelbert,380,6,21,1523
+Feedforward NN | stylometric+camelbert,380,6,18,1526
+Logistic Regression (GD) | arbert,377,9,20,1524
+SVM (RBF) | arbert,376,10,18,1526
+KNN | arbert,238,148,7,1537
+Feedforward NN | arbert,374,12,22,1522
+Logistic Regression (GD) | stylometric+arbert,377,9,21,1523
+Feedforward NN | stylometric+arbert,375,11,19,1525
+Logistic Regression (GD) | arabicbert,379,7,24,1520
+SVM (RBF) | arabicbert,373,13,17,1527
+KNN | arabicbert,266,120,17,1527
+Feedforward NN | arabicbert,376,10,23,1521
+Logistic Regression (GD) | stylometric+arabicbert,379,7,24,1520
+Feedforward NN | stylometric+arabicbert,374,12,20,1524
+Logistic Regression (GD) | xlmr,377,9,20,1524
+SVM (RBF) | xlmr,376,10,18,1526
+KNN | xlmr,270,116,7,1537
+Feedforward NN | xlmr,378,8,19,1525
+Logistic Regression (GD) | stylometric+xlmr,378,8,20,1524
+Feedforward NN | stylometric+xlmr,378,8,28,1516

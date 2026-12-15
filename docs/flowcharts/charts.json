@@ -1,0 +1,870 @@
+[
+ [
+  "flow_project",
+  "PROJECT    /    OVERVIEW",
+  "My five project phases",
+  "src/pipeline.py    /    python -m src.pipeline",
+  [
+   [
+    "I grouped 12,870 abstracts by paper."
+   ],
+   [
+    "I cleaned the text and kept the original."
+   ],
+   [
+    "I compared style, TF-IDF and BERT."
+   ],
+   [
+    "I tested 43 model and feature combinations."
+   ],
+   [
+    "I reviewed errors on 1,930 test abstracts."
+   ]
+  ]
+ ],
+ [
+  "flow_setup",
+  "PHASE 1    /    01",
+  "My notebook setup",
+  "Notebook setup    /    Path.cwd()  ·  sys.path  ·  src.pipeline",
+  [
+   [
+    "/Current working folder"
+   ],
+   [
+    "?Inside notebooks?"
+   ],
+   [
+    "I used the parent folder",
+    "I kept the current folder"
+   ],
+   [
+    "I added ROOT to the Python search path"
+   ],
+   [
+    "/DATA, TABLES and run_phase1"
+   ]
+  ]
+ ],
+ [
+  "flow_phase1",
+  "PHASE 1    /    02",
+  "My labeled dataset",
+  "src/pipeline.py    /    run_phase1   +   src/data_preparation.py",
+  [
+   [
+    "?Rebuild or file missing?"
+   ],
+   [
+    "I ran Phase 1 on 2,574 papers",
+    "I loaded the saved table"
+   ],
+   [
+    "I checked that no paper or repeated text crossed splits"
+   ],
+   [
+    "/2,574 Human + 10,296 AI = 12,870 abstracts"
+   ]
+  ]
+ ],
+ [
+  "flow_split",
+  "PHASE 1    /    03",
+  "How I kept each paper in one split",
+  "src/data_preparation.py    /    attach_heldout_split()   ·   split_comparison()",
+  [
+   [
+    "/Five abstracts per paper"
+   ],
+   [
+    "I linked papers with identical text"
+   ],
+   [
+    "I split the groups with seed 42"
+   ],
+   [
+    "/Training • 8,995",
+    "/Validation • 1,945",
+    "/Testing • 1,930"
+   ],
+   [
+    "/No paper appeared in two splits"
+   ]
+  ]
+ ],
+ [
+  "flow_valid",
+  "PHASE 1    /    04",
+  "The four records I excluded",
+  "src/data_preparation.py    /    is_valid_text()   ·   quality_checks()",
+  [
+   [
+    "/12,870 labeled rows"
+   ],
+   [
+    "?Any letters or digits?"
+   ],
+   [
+    "I kept the abstract",
+    "I flagged punctuation-only text"
+   ],
+   [
+    "I excluded four Jais outputs from validation"
+   ],
+   [
+    "/Train • 8,995",
+    "/Validation • 1,941",
+    "/Test • 1,930"
+   ]
+  ]
+ ],
+ [
+  "flow_phase2",
+  "PHASE 2    /    01",
+  "My Arabic text versions",
+  "src/data_preparation.py    /    process_dataframe()   ·   preprocess_record()",
+  [
+   [
+    "/Original abstract"
+   ],
+   [
+    "I kept the raw text for spaces and commas",
+    "I removed vowel marks and tatweel for morphology",
+    "I normalized spelling for TF-IDF"
+   ],
+   [
+    "I also removed stop words and stemmed the remaining words"
+   ],
+   [
+    "/Original text and four processed versions"
+   ]
+  ]
+ ],
+ [
+  "flow_eda",
+  "PHASE 2    /    02",
+  "Writing patterns in the training set",
+  "src/visualization.py    /    linguistic_stats()   ·   make_frequency_tables()   ·   plot_eda()",
+  [
+   [
+    "/8,995 training abstracts"
+   ],
+   [
+    "I grouped the abstracts by label"
+   ],
+   [
+    "I counted words and sentences",
+    "I calculated vocabulary variety (TTR)",
+    "I counted frequent word sequences"
+   ],
+   [
+    "/Mean sentence length • Human 60 words, AI 19 words"
+   ]
+  ]
+ ],
+ [
+  "flow_tools",
+  "PHASE 3    /    01",
+  "Why I chose CAMeL BERT",
+  "src/compare_tags.py    /    Notebook 03   ·   src/review.py",
+  [
+   [
+    "/20 training excerpts with manual counts"
+   ],
+   [
+    "I scored each exact match for verbs (F48) and first person (F70)"
+   ],
+   [
+    "Stanza • 14 and 14",
+    "CAMeL MLE • 18 and 20",
+    "CAMeL BERT • 20 and 20"
+   ],
+   [
+    "/I chose CAMeL BERT for F48 and F70"
+   ]
+  ]
+ ],
+ [
+  "flow_phase3",
+  "PHASE 3    /    02",
+  "My five writing-style features",
+  "src/pipeline.py    /    run_phase3()   ·   src/camel_counts.py",
+  [
+   [
+    "/12,866 valid abstracts"
+   ],
+   [
+    "F4 and F26 • Whitespace ratio and commas",
+    "F48 and F70 • Verbs and first person",
+    "F92 • Average emotional valence"
+   ],
+   [
+    "I joined the results by record ID"
+   ],
+   [
+    "/Five features per abstract with the original label and split"
+   ]
+  ]
+ ],
+ [
+  "flow_valence",
+  "PHASE 3    /    03",
+  "How I calculated F92",
+  "src/data_preparation.py    /    _morph_features()   ·   F92",
+  [
+   [
+    "/Word and dictionary form from Stanza"
+   ],
+   [
+    "?Lemma in NRC VAD?"
+   ],
+   [
+    "I used its score",
+    "I tried the word itself and skipped it if absent"
+   ],
+   [
+    "I averaged the matched scores for the abstract"
+   ],
+   [
+    "/F92 • Missing if no words matched"
+   ]
+  ]
+ ],
+ [
+  "flow_representations",
+  "PHASE 3    /    04",
+  "My saved model inputs",
+  "Notebook 03    /    src/pipeline.py   ·   run_text_representations()",
+  [
+   [
+    "?Rebuild or files missing?"
+   ],
+   [
+    "I fitted TF-IDF and built missing embeddings",
+    "I reused the existing matrices"
+   ],
+   [
+    "I matched the row IDs across representations"
+   ],
+   [
+    "/Same split and label for every version of an abstract"
+   ]
+  ]
+ ],
+ [
+  "flow_tfidf",
+  "PHASE 3    /    05",
+  "My TF-IDF calculation",
+  "src/data_preparation.py    /    extract_tfidf()   ·   tfidf_calculation_tables()",
+  [
+   [
+    "/8,995 normalized training abstracts"
+   ],
+   [
+    "I selected 10,000 words and word pairs"
+   ],
+   [
+    "TF • 1 + ln(count) for terms in the abstract",
+    "IDF • ln((1 + N) / (1 + df)) + 1 from training data"
+   ],
+   [
+    "I multiplied TF by IDF and applied L2 normalization"
+   ],
+   [
+    "/Validation and test matrices with the same vocabulary"
+   ]
+  ]
+ ],
+ [
+  "flow_bert",
+  "PHASE 3    /    06",
+  "One vector per abstract",
+  "src/data_preparation.py    /    extract_bert()   ·   bert_is_complete()",
+  [
+   [
+    "/Arabic text without vowel marks or tatweel"
+   ],
+   [
+    "I tokenized up to 256 tokens and kept the encoder frozen"
+   ],
+   [
+    "Mean pooling • I averaged non-padding positions",
+    "AraBERT comparison • I used the first token (CLS)"
+   ],
+   [
+    "/768 values per abstract"
+   ]
+  ]
+ ],
+ [
+  "flow_phase4",
+  "PHASE 4    /    01",
+  "Training and saved results",
+  "Notebook 04    /    src/pipeline.py   ·   run_phase4()",
+  [
+   [
+    "?Run requested or files missing?"
+   ],
+   [
+    "I trained and saved the classifiers",
+    "I loaded the saved results"
+   ],
+   [
+    "I compared validation scores before checking the test results"
+   ],
+   [
+    "/43 model and feature combinations"
+   ]
+  ]
+ ],
+ [
+  "flow_logistic",
+  "PHASE 4    /    02",
+  "My logistic regression calculation",
+  "Notebook 04    /    src/modeling.py   ·   src/review.py",
+  [
+   [
+    "/Five features for a test abstract"
+   ],
+   [
+    "I standardized each value using the training statistics"
+   ],
+   [
+    "I calculated z = w · x + b and p = sigmoid(z)"
+   ],
+   [
+    "?Actual label is AI?"
+   ],
+   [
+    "Loss = −ln(p)",
+    "Loss = −ln(1 − p)"
+   ],
+   [
+    "/My probabilities matched all 1,930 saved test scores"
+   ]
+  ]
+ ],
+ [
+  "flow_tuning",
+  "PHASE 4    /    03",
+  "How I chose the settings",
+  "src/modeling.py    /    train_and_tune()   ·   decision_table()",
+  [
+   [
+    "/Training and validation sets"
+   ],
+   [
+    "I fitted each candidate on training data"
+   ],
+   [
+    "Class balancing",
+    "TF-IDF and pooling",
+    "Network settings"
+   ],
+   [
+    "I ranked classifier settings by validation macro F1, then ROC-AUC"
+   ],
+   [
+    "/Selected settings for each model and feature set"
+   ]
+  ]
+ ],
+ [
+  "flow_network",
+  "PHASE 4    /    04",
+  "When I stopped training",
+  "src/modeling.py    /    FeedForwardClassifier.fit()",
+  [
+   [
+    "/Frozen AraBERT embeddings • 768 values"
+   ],
+   [
+    "I ran one SGD epoch and checked validation macro F1"
+   ],
+   [
+    "?New best score?"
+   ],
+   [
+    "I saved the weights and reset the counter",
+    "I added 1 to the counter"
+   ],
+   [
+    "!Six epochs without improvement?"
+   ],
+   [
+    "/I restored epoch 20 • Best macro F1 was 0.9817"
+   ]
+  ]
+ ],
+ [
+  "flow_ablation",
+  "PHASE 4    /    05",
+  "What my five features added",
+  "src/modeling.py    /    feature_ablation()   ·   combined_comparison()",
+  [
+   [
+    "/Same training and validation rows"
+   ],
+   [
+    "I tested one feature at a time",
+    "I removed one feature at a time",
+    "I added all five to BERT embeddings"
+   ],
+   [
+    "I compared validation macro F1 with the classifier held fixed"
+   ],
+   [
+    "/F70 had the highest mean score on its own"
+   ]
+  ]
+ ],
+ [
+  "flow_errors",
+  "PHASE 4    /    06",
+  "My 24 test errors",
+  "Notebook 04    /    src/modeling.py   ·   confusion_table()   ·   error_analysis()",
+  [
+   [
+    "/1,930 predictions from the selected network"
+   ],
+   [
+    "I compared predicted and actual labels"
+   ],
+   [
+    "386 Human • 379 correct and 7 flagged as AI",
+    "1,544 AI • 1,527 correct and 17 missed"
+   ],
+   [
+    "/1,906 correct predictions • 98.76% accuracy"
+   ]
+  ]
+ ],
+ [
+  "flow_checks",
+  "PHASE 4    /    07",
+  "My extra checks",
+  "src/modeling.py    /    leave_one_generator_out()   ·   random_split_comparison()",
+  [
+   [
+    "/Original grouped experiment"
+   ],
+   [
+    "I excluded one generator from training",
+    "I repeated the comparison with a random row split"
+   ],
+   [
+    "I compared the scores with the original experiment"
+   ],
+   [
+    "/I kept grouped results for evaluation on unseen papers"
+   ]
+  ]
+ ],
+ [
+  "flow_phase5",
+  "PHASE 5    /    01",
+  "How I compared the four approaches",
+  "src/pipeline.py    /    run_phase5()   ·   src/modeling.py",
+  [
+   [
+    "/Best validation model in each feature family"
+   ],
+   [
+    "I compared test scores",
+    "I counted shared errors",
+    "I checked feature effects"
+   ],
+   [
+    "The combined model made 26 errors and AraBERT alone made 24"
+   ],
+   [
+    "/I kept AraBERT alone for its higher validation macro F1"
+   ]
+  ]
+ ],
+ [
+  "flow_intervals",
+  "PHASE 5    /    02",
+  "My bootstrap intervals",
+  "src/modeling.py    /    bootstrap_macro_f1()",
+  [
+   [
+    "/1,930 test rows with labels and predictions"
+   ],
+   [
+    "I drew 1,930 rows with replacement"
+   ],
+   [
+    "I calculated macro F1 on the same sample for every model"
+   ],
+   [
+    "!1,000 samples complete?"
+   ],
+   [
+    "/95% interval • Percentiles 2.5 and 97.5"
+   ]
+  ]
+ ],
+ [
+  "flow_paired",
+  "PHASE 5    /    03",
+  "AraBERT and the TF-IDF SVM",
+  "Notebook 05    /    src/review.py   ·   paired_interval()   ·   src/modeling.py",
+  [
+   [
+    "/Predictions on the same 386 test papers"
+   ],
+   [
+    "McNemar • I counted cases where only one model was right",
+    "Paired bootstrap • I resampled whole papers 2,000 times"
+   ],
+   [
+    "I compared the errors and the difference in macro F1 separately"
+   ],
+   [
+    "/95% interval for AraBERT’s macro F1 gain • 0.0081 to 0.0273"
+   ]
+  ]
+ ],
+ [
+  "flow_interpret",
+  "PHASE 5    /    04",
+  "How I checked feature effects",
+  "src/modeling.py    /    decision_tree_importance()   ·   tfidf_term_occlusion()",
+  [
+   [
+    "/Validation examples and fitted models"
+   ],
+   [
+    "Tree models • I shuffled one feature 20 times",
+    "TF-IDF SVM • I removed one term’s weight at a time"
+   ],
+   [
+    "I compared the results with the original scores"
+   ],
+   [
+    "/I checked first-person words, commas and spacing in training data"
+   ]
+  ]
+ ],
+ [
+  "src___init__",
+  "SOURCE    /    __init__.py",
+  "How I imported the project",
+  "src/__init__.py    /    MSIS822",
+  [
+   [
+    "/Project root on the Python search path"
+   ],
+   [
+    "The empty __init__.py marks src as a package"
+   ],
+   [
+    "?Using a notebook?"
+   ],
+   [
+    "I imported and called the phase function",
+    "I ran python -m src.pipeline in the terminal"
+   ],
+   [
+    "/The selected code runs"
+   ]
+  ]
+ ],
+ [
+  "src_pipeline",
+  "SOURCE    /    pipeline.py",
+  "My project pipeline",
+  "src/pipeline.py    /    MSIS822",
+  [
+   [
+    "/Command options in main()"
+   ],
+   [
+    "?One phase requested?"
+   ],
+   [
+    "I ran the selected phase",
+    "I ran Phases 1 to 5 in order"
+   ],
+   [
+    "I kept data, models and reports in separate folders"
+   ],
+   [
+    "/Saved outputs for the phases I ran"
+   ]
+  ]
+ ],
+ [
+  "src_data_preparation",
+  "SOURCE    /    data_preparation.py",
+  "From papers to model inputs",
+  "src/data_preparation.py    /    MSIS822",
+  [
+   [
+    "/One human and four AI abstracts per paper"
+   ],
+   [
+    "I built labeled rows and grouped them by paper"
+   ],
+   [
+    "I preserved the raw text and created cleaned versions"
+   ],
+   [
+    "Style features",
+    "TF-IDF matrices",
+    "Frozen BERT vectors"
+   ],
+   [
+    "/The pipeline used CAMeL counts for F48 and F70"
+   ]
+  ]
+ ],
+ [
+  "src_compare_tags",
+  "SOURCE    /    compare_tags.py",
+  "My tagger comparison",
+  "src/compare_tags.py    /    MSIS822",
+  [
+   [
+    "/The same 20 training excerpts"
+   ],
+   [
+    "Stanza",
+    "CAMeL MLE",
+    "CAMeL BERT"
+   ],
+   [
+    "I saved both counts for each tool in a separate CSV"
+   ],
+   [
+    "/Notebook 03 • I compared each result with the manual count"
+   ]
+  ]
+ ],
+ [
+  "src_camel_counts",
+  "SOURCE    /    camel_counts.py",
+  "My CAMeL counts",
+  "src/camel_counts.py    /    MSIS822",
+  [
+   [
+    "/Valid texts sorted by length, excluding completed IDs"
+   ],
+   [
+    "I tokenized the next batch and selected the top analysis"
+   ],
+   [
+    "F48 • I counted verbs",
+    "F70 • I counted first-person words; ي as “my” only after ة → ت"
+   ],
+   [
+    "I appended the counts and examples to camel_counts.csv"
+   ],
+   [
+    "!All pending batches done?"
+   ],
+   [
+    "/One row per valid record ID"
+   ]
+  ]
+ ],
+ [
+  "src_morphology_check",
+  "SOURCE    /    morphology_check.py",
+  "My word-level tagging check",
+  "src/morphology_check.py    /    MSIS822",
+  [
+   [
+    "/One diagnostic text"
+   ],
+   [
+    "Stanza tags",
+    "CAMeL MLE and BERT tags",
+    "Optional COMBO backend"
+   ],
+   [
+    "I saved token positions, grammatical tags and first-person flags"
+   ],
+   [
+    "/Separate diagnostic tables outside the scored comparison"
+   ]
+  ]
+ ],
+ [
+  "src_modeling",
+  "SOURCE    /    modeling.py",
+  "How I trained the classifiers",
+  "src/modeling.py    /    MSIS822",
+  [
+   [
+    "/Feature matrices and matching labels"
+   ],
+   [
+    "I fitted preprocessing and model settings on the training data"
+   ],
+   [
+    "I selected settings by validation macro F1, then ROC-AUC"
+   ],
+   [
+    "I scored the selected classifiers on the test set"
+   ],
+   [
+    "/Predictions, eight metrics and error counts"
+   ]
+  ]
+ ],
+ [
+  "src_learning_curves",
+  "SOURCE    /    learning_curves.py",
+  "How I reconstructed loss curves",
+  "src/learning_curves.py    /    MSIS822",
+  [
+   [
+    "/43 fitted models and their preprocessors"
+   ],
+   [
+    "11 networks • I replayed epochs",
+    "12 logistic models • I replayed updates",
+    "1 boosting model • I read stage scores"
+   ],
+   [
+    "I checked the replayed weights against the saved models"
+   ],
+   [
+    "/24 training histories and 43 sets of error counts"
+   ]
+  ]
+ ],
+ [
+  "src_plot_diagnostics",
+  "SOURCE    /    plot_diagnostics.py",
+  "My model diagnostics",
+  "src/plot_diagnostics.py    /    MSIS822",
+  [
+   [
+    "/Saved error counts and training histories"
+   ],
+   [
+    "?Step history available?"
+   ],
+   [
+    "24 models • I plotted loss and error by step",
+    "19 models • I compared error rates by split"
+   ],
+   [
+    "/Model_review.pdf • One page per model"
+   ]
+  ]
+ ],
+ [
+  "src_decision_plots",
+  "SOURCE    /    decision_plots.py",
+  "My PCA and decision-boundary plots",
+  "src/decision_plots.py    /    MSIS822",
+  [
+   [
+    "/Training features and 43 saved classifiers"
+   ],
+   [
+    "PCA • I fitted the scaler and PCA on training abstracts",
+    "Style models • I varied F4 and F92 and fixed the other three at training medians",
+    "Other models • I mixed three training vectors"
+   ],
+   [
+    "I checked that the sign of each score matched predict()"
+   ],
+   [
+    "/Decision_boundaries.pdf • One page per model"
+   ]
+  ]
+ ],
+ [
+  "src_review",
+  "SOURCE    /    review.py",
+  "My checks on saved results",
+  "src/review.py    /    MSIS822",
+  [
+   [
+    "/Saved tables and test predictions"
+   ],
+   [
+    "Manual tag counts",
+    "Embedding dimensions",
+    "Logistic probabilities"
+   ],
+   [
+    "I resampled the same papers to compare two classifiers"
+   ],
+   [
+    "/I verified 43 error totals and 24 selected training steps"
+   ]
+  ]
+ ],
+ [
+  "src_utils",
+  "SOURCE    /    utils.py",
+  "How I handled the files",
+  "src/utils.py    /    MSIS822",
+  [
+   [
+    "/Project folder containing src and notebooks"
+   ],
+   [
+    "save_table • I wrote a temporary compressed CSV",
+    "load_table • I preserved empty strings and missing values",
+    "file_hash • I checked the uncompressed content"
+   ],
+   [
+    "/Consistent paths, tables and file hashes"
+   ]
+  ]
+ ],
+ [
+  "src_verify_results",
+  "SOURCE    /    verify_results.py",
+  "How I verified the experiment",
+  "src/verify_results.py    /    MSIS822",
+  [
+   [
+    "/Raw data and saved results"
+   ],
+   [
+    "I rebuilt the labels and checked the grouped split"
+   ],
+   [
+    "Feature values and IDs",
+    "Refitted TF-IDF matrices",
+    "Embedding dimensions"
+   ],
+   [
+    "I matched the test predictions to the original labels"
+   ],
+   [
+    "/All eight metrics matched across 43 models"
+   ]
+  ]
+ ],
+ [
+  "src_visualization",
+  "SOURCE    /    visualization.py",
+  "My figures by phase",
+  "src/visualization.py    /    MSIS822",
+  [
+   [
+    "/Tables, matrices and fitted models"
+   ],
+   [
+    "Phases 1 and 2 • Class balance and word counts",
+    "Phase 3 • Feature distributions and term counts",
+    "Phases 4 and 5 • Errors, scores and importance"
+   ],
+   [
+    "I formatted the Arabic labels and saved the plots"
+   ],
+   [
+    "/Project figures for the notebooks and report"
+   ]
+  ]
+ ]
+]

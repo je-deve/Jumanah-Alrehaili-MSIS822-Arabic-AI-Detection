@@ -7,7 +7,7 @@ __pycache__/
 .DS_Store
 .env*
 
-# Generated data (recreated by python -m src.main)
+# Generated data (recreated by python -m src.pipeline)
 data/processed/*.parquet
 data/processed/*.csv.gz
 data/processed/*.json
@@ -24,3 +24,4 @@ data/external/NRC-VAD-Lexicon*.zip
 data/external/*.part
 data/external/arabic_valence_lexicon.csv
 data/external/valence_source_metadata.json
+

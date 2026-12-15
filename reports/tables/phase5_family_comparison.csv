@@ -1,0 +1,5 @@
+family,feature_set,model,validation_macro_f1,label,macro_f1,ci_low,ci_high,errors
+5 stylometric features,stylometric,Random Forest,0.7291179289270652,Random Forest | stylometric,0.7219518426419411,0.6962352653006286,0.7460082182564354,353
+TF-IDF,tfidf,SVM (RBF),0.9584442233962662,SVM (RBF) | tfidf,0.963045288045288,0.9518879389967356,0.9730718479434313,46
+BERT frozen + 5 features,stylometric+arabert,Feedforward NN,0.9757079675492584,Feedforward NN | stylometric+arabert,0.9792315422297493,0.970771264378463,0.9867084305866607,26
+BERT frozen,arabert,Feedforward NN,0.9817409624042068,Feedforward NN | arabert,0.9807560959802177,0.9730997702156766,0.9880306532529803,24

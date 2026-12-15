@@ -1,0 +1,4 @@
+,Random Forest | stylometric,SVM (RBF) | tfidf,Feedforward NN | arabert
+Random Forest | stylometric,353,23,11
+SVM (RBF) | tfidf,23,46,14
+Feedforward NN | arabert,11,14,24

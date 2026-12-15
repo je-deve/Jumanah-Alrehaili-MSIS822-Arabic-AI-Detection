@@ -1,0 +1,44 @@
+model,train_errors,validation_errors,test_errors
+Decision Tree | stylometric,1732,376,377
+Feedforward NN | stylometric+xlmr,30,43,36
+Feedforward NN | xlmr,35,41,27
+Feedforward NN | stylometric+arabicbert,66,32,32
+Feedforward NN | arabicbert,31,31,33
+Feedforward NN | stylometric+arbert,36,42,30
+Feedforward NN | arbert,17,36,34
+Feedforward NN | stylometric+camelbert,56,31,24
+Feedforward NN | tfidf,33,54,49
+Feedforward NN | camelbert,9,29,29
+Feedforward NN | stylometric+arabert,92,31,26
+Feedforward NN | arabert,11,23,24
+Gradient Boosting | stylometric,1628,426,436
+KNN | xlmr,729,128,123
+KNN | arabicbert,875,138,137
+KNN | arbert,928,164,155
+KNN | camelbert,817,121,134
+KNN | stylometric,1321,295,307
+KNN | arabert,1094,126,124
+KNN | tfidf,1719,307,313
+Linear SVM | tfidf,23,62,48
+Logistic Regression (GD) | stylometric+arabert,92,34,22
+Logistic Regression (GD) | xlmr,37,38,29
+Logistic Regression (GD) | stylometric+arabicbert,102,38,31
+Logistic Regression (GD) | tfidf,56,64,46
+Logistic Regression (GD) | arabicbert,100,39,31
+Logistic Regression (GD) | stylometric+arbert,43,40,30
+Logistic Regression (GD) | arbert,40,40,29
+Logistic Regression (GD) | stylometric+camelbert,84,36,27
+Logistic Regression (GD) | arabert,93,33,23
+Logistic Regression (GD) | stylometric+xlmr,36,36,28
+Logistic Regression (GD) | camelbert,85,36,27
+Logistic Regression (GD) | stylometric,1850,401,389
+Naive Bayes | tfidf,249,70,60
+Random Forest | tfidf,253,112,101
+Random Forest | stylometric,869,346,353
+SVM (RBF) | tfidf,8,52,46
+SVM (RBF) | arabicbert,15,35,30
+SVM (RBF) | camelbert,11,29,25
+SVM (RBF) | xlmr,10,40,28
+SVM (RBF) | stylometric,1867,402,409
+SVM (RBF) | arabert,11,25,22
+SVM (RBF) | arbert,16,37,28

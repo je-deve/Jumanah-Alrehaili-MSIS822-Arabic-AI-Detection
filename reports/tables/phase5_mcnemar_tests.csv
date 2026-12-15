@@ -1,0 +1,4 @@
+model A,model B,only A right,only B right,p_value,different at 0.05
+SVM (RBF) | tfidf,Random Forest | stylometric,330,23,8.64637334203817e-71,True
+Feedforward NN | arabert,SVM (RBF) | tfidf,32,10,0.0009406740282429382,True
+Feedforward NN | stylometric+arabert,Feedforward NN | arabert,6,8,0.79052734375,False

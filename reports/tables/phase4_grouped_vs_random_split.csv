@@ -1,0 +1,5 @@
+model,split,macro_f1,roc_auc
+Gradient Boosting | stylometric,grouped by paper,0.6989988567765677,0.8200354371929447
+Gradient Boosting | stylometric,random rows,0.7139394573481203,0.8260126042047722
+Logistic Regression (GD) | arabert,grouped by paper,0.9816798795221994,0.9990083626406079
+Logistic Regression (GD) | arabert,random rows,0.9751669682076594,0.9984449743994351

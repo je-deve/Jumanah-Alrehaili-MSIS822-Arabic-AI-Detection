@@ -1,0 +1,4 @@
+method,train_texts,train_ai_percent,validation_texts,validation_ai_percent,test_texts,test_ai_percent,papers_in_more_than_one_split,test_texts_whose_paper_is_in_train,identical_texts_in_more_than_one_split
+random rows,9006,80.0,1930,80.7,1930,79.3,2130,1913,0
+stratified rows,9006,80.0,1930,80.0,1930,80.0,2142,1920,0
+grouped by paper (used),8995,80.0,1941,80.0,1930,80.0,0,0,0

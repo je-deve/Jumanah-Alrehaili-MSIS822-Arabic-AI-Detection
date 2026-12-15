@@ -1,0 +1,11 @@
+feature,method,value
+f4_whitespace_ratio,standardized LR coefficient (+ = AI),-0.48128540365296896
+f26_comma_count,standardized LR coefficient (+ = AI),-0.582337638170285
+f48_verb_count,standardized LR coefficient (+ = AI),0.2640681485236639
+f70_first_person_count,standardized LR coefficient (+ = AI),-1.075332075794183
+f92_emotional_valence,standardized LR coefficient (+ = AI),0.1375037217653132
+f4_whitespace_ratio,"permutation importance (ROC-AUC drop, validation)",0.04914348845837853
+f26_comma_count,"permutation importance (ROC-AUC drop, validation)",0.05663353364429
+f48_verb_count,"permutation importance (ROC-AUC drop, validation)",0.012654705430259861
+f70_first_person_count,"permutation importance (ROC-AUC drop, validation)",0.14736710902923153
+f92_emotional_valence,"permutation importance (ROC-AUC drop, validation)",0.006590550711578591

@@ -9,6 +9,7 @@
     "f70_first_person_count": 70,
     "f92_emotional_valence": 92
   },
+  "F48_F70": "CAMeL BERT (MSA)",
   "valence_missing_rows": 0,
   "mean_valence_token_coverage_train": 0.4976282883384133,
   "split_counts": {

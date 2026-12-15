@@ -1,0 +1,156 @@
+[
+  {
+    "phase": 1,
+    "title": "GroupShuffleSplit",
+    "url": "https://scikit-learn.org/1.5/modules/generated/sklearn.model_selection.GroupShuffleSplit.html",
+    "img": "split.png",
+    "note": "I kept each paper and its four generated versions together. I also grouped papers that shared an identical abstract."
+  },
+  {
+    "phase": 2,
+    "title": "Word sequences",
+    "url": "https://scikit-learn.org/1.5/modules/generated/sklearn.feature_extraction.text.CountVectorizer.html",
+    "img": "ngram.png",
+    "note": "I counted pairs and triples of words after removing stop words. I used a Counter in Phase 2. The documentation explains how to read the range of n-gram sizes."
+  },
+  {
+    "phase": 3,
+    "title": "Stanza · Qi et al. (2020)",
+    "url": "https://aclanthology.org/2020.acl-demos.14.pdf",
+    "img": "stanza.png",
+    "note": "I checked the tags against my examples and kept Stanza lemmas for F92."
+  },
+  {
+    "phase": 3,
+    "title": "CAMeL Tools · Obeid et al. (2020)",
+    "url": "https://aclanthology.org/2020.lrec-1.868.pdf",
+    "img": "camel.png",
+    "note": "I compared two CAMeL Tools analyzers with Stanza on the same 20 excerpts."
+  },
+  {
+    "phase": 3,
+    "title": "BERT disambiguation",
+    "url": "https://camel-tools.readthedocs.io/en/latest/api/disambig/bert.html",
+    "img": "disambig.png",
+    "note": "I used context to choose a morphological analysis for each word, then counted verbs and first-person forms."
+  },
+  {
+    "phase": 3,
+    "title": "NRC VAD · Mohammad (2018)",
+    "url": "https://aclanthology.org/P18-1017.pdf",
+    "img": "nrc.png",
+    "note": "Valence measures how pleasant a word feels. I averaged the scores for matched words using the Arabic translations."
+  },
+  {
+    "phase": 3,
+    "title": "TF-IDF weights",
+    "url": "https://scikit-learn.org/1.5/modules/generated/sklearn.feature_extraction.text.TfidfTransformer.html",
+    "img": "tfidf.png",
+    "note": "I used 1 + ln(count) for terms that appeared, smoothed IDF and L2 normalization."
+  },
+  {
+    "phase": 3,
+    "title": "AraBERT · Antoun et al. (2020)",
+    "url": "https://aclanthology.org/2020.osact-1.2.pdf",
+    "img": "arabert.png",
+    "note": "I used the v0.2 checkpoint as a frozen encoder."
+  },
+  {
+    "phase": 4,
+    "title": "Histogram gradient boosting",
+    "url": "https://scikit-learn.org/1.5/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html",
+    "img": "boost.png",
+    "note": "I trained HistGradientBoostingClassifier for 300 rounds. I tried learning rates of 0.05 and 0.10 with 15 or 31 leaves per tree. Validation selected 0.05 and 15 leaves."
+  },
+  {
+    "phase": 4,
+    "title": "XGBoost · Chen and Guestrin (2016)",
+    "url": "https://arxiv.org/pdf/1603.02754",
+    "img": "xgb.png",
+    "note": "Task 4.2 lists XGBoost as an example. I used scikit-learn’s histogram gradient boosting. XGBoost has no score in my results."
+  },
+  {
+    "phase": 4,
+    "title": "Decision tree",
+    "url": "https://scikit-learn.org/1.5/modules/generated/sklearn.tree.DecisionTreeClassifier.html",
+    "img": "tree.png",
+    "note": "I tested depths of 4, 8 and unlimited depth. The selected tree used depth 4 and at least 20 samples per leaf."
+  },
+  {
+    "phase": 4,
+    "title": "Nearest neighbors",
+    "url": "https://scikit-learn.org/1.5/modules/generated/sklearn.neighbors.KNeighborsClassifier.html",
+    "img": "knn.png",
+    "note": "I compared 5, 15 and 45 neighbors on the five features. The selected model used 5 equal votes."
+  },
+  {
+    "phase": 4,
+    "title": "RBF support vector machine",
+    "url": "https://scikit-learn.org/1.5/modules/generated/sklearn.svm.SVC.html",
+    "img": "svm.png",
+    "note": "I varied C, the penalty for errors. On the five features, validation selected C = 0.5."
+  },
+  {
+    "phase": 4,
+    "title": "Random forest",
+    "url": "https://scikit-learn.org/1.5/modules/generated/sklearn.ensemble.RandomForestClassifier.html",
+    "img": "forest.png",
+    "note": "I trained 300 trees and tuned depth and minimum leaf size. The selected forest required at least five samples per leaf."
+  },
+  {
+    "phase": 4,
+    "title": "Multinomial Naive Bayes",
+    "url": "https://scikit-learn.org/1.5/modules/generated/sklearn.naive_bayes.MultinomialNB.html",
+    "img": "naive.png",
+    "note": "I used this baseline with nonnegative TF-IDF values."
+  },
+  {
+    "phase": 4,
+    "title": "PCA projection",
+    "url": "https://scikit-learn.org/1.5/modules/generated/sklearn.decomposition.PCA.html",
+    "img": "pca.png",
+    "note": "I used PCA to display all five features in two dimensions. The classifiers still used all five inputs."
+  },
+  {
+    "phase": 4,
+    "title": "Class weights",
+    "url": "https://scikit-learn.org/1.5/modules/generated/sklearn.utils.class_weight.compute_class_weight.html",
+    "img": "weights.png",
+    "note": "I compared six approaches with logistic regression. With 1,799 human and 7,196 AI training texts, the weights were 2.5 and 0.625. On the five features, KNN used equal votes and the other five models used class weights."
+  },
+  {
+    "phase": 4,
+    "title": "Dropout · Srivastava et al. (2014)",
+    "url": "https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf",
+    "img": "dropout.png",
+    "note": "During training, I randomly switched off some hidden activations to reduce overfitting. I disabled dropout for evaluation."
+  },
+  {
+    "phase": 4,
+    "title": "F1 score",
+    "url": "https://scikit-learn.org/1.5/modules/generated/sklearn.metrics.f1_score.html",
+    "img": "metrics.png",
+    "note": "I calculated F1 for each class and averaged the two scores equally to get macro F1."
+  },
+  {
+    "phase": 5,
+    "title": "Bootstrap intervals",
+    "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html",
+    "img": "bootstrap.png",
+    "note": "I resampled abstracts 1,000 times for each model. For the paired comparison below, I resampled whole papers 2,000 times. I used NumPy for both calculations."
+  },
+  {
+    "phase": 5,
+    "title": "Exact McNemar test",
+    "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html",
+    "img": "mcn.png",
+    "note": "I counted the cases where only one model was correct and ran an exact binomial test with SciPy. This reference explains the test."
+  },
+  {
+    "phase": 5,
+    "title": "Permutation importance",
+    "url": "https://scikit-learn.org/1.5/modules/generated/sklearn.inspection.permutation_importance.html",
+    "img": "perm.png",
+    "note": "I shuffled one feature at a time and measured how much validation macro F1 dropped."
+  }
+]

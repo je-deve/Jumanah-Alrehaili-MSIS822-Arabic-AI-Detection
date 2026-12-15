@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import gzip
 import hashlib
+import io
 import os
 import tempfile
 from pathlib import Path
@@ -38,9 +39,11 @@ def save_table(df: pd.DataFrame, path: str | Path) -> None:
     os.close(handle)
     temporary = Path(temporary_name)
     try:
-        # mtime=0 gives the same bytes on every rerun.
-        df.to_csv(temporary, index=False, encoding="utf-8",
-                  na_rep=MISSING_VALUE, compression={"method": "gzip", "mtime": 0})
+        # No file name and mtime=0 in the gzip header, so reruns give identical bytes.
+        with open(temporary, "wb") as raw, \
+                gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as zipped, \
+                io.TextIOWrapper(zipped, encoding="utf-8", newline="") as text:
+            df.to_csv(text, index=False, na_rep=MISSING_VALUE)
         os.replace(temporary, path)
     finally:
         temporary.unlink(missing_ok=True)
@@ -54,11 +57,7 @@ def load_table(path: str | Path) -> pd.DataFrame:
 
 
 def file_hash(path: str | Path) -> str:
-    """SHA-256 of a file's content (decompressed for .gz).
-
-    The gzip header stores the temporary file name used while saving, so hashing the
-    raw .gz bytes would give a different value on every rerun.
-    """
+    """SHA-256 of a file's content; .gz files are hashed after decompression."""
     path = Path(path)
     digest = hashlib.sha256()
     opener = gzip.open if path.suffix == ".gz" else open

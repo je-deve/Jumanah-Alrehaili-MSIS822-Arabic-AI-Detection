@@ -1,0 +1,28 @@
+# Sources by project step
+
+I used the linked papers for background and checked the implementation against the API documentation. Paper images show the first page in part. API images show selected passages in print layout. The XGBoost paper is for comparison only.
+
+| Phase | Reference | How it relates to my work |
+|---|---|---|
+| 1 | [GroupShuffleSplit](https://scikit-learn.org/1.5/modules/generated/sklearn.model_selection.GroupShuffleSplit.html) · [image](split.png) | I kept each paper and its four generated versions together. I also grouped papers that shared an identical abstract. |
+| 2 | [Word sequences](https://scikit-learn.org/1.5/modules/generated/sklearn.feature_extraction.text.CountVectorizer.html) · [image](ngram.png) | I counted pairs and triples of words after removing stop words. I used a Counter in Phase 2. The documentation explains how to read the range of n-gram sizes. |
+| 3 | [Stanza · Qi et al. (2020)](https://aclanthology.org/2020.acl-demos.14.pdf) · [image](stanza.png) | I checked the tags against my examples and kept Stanza lemmas for F92. |
+| 3 | [CAMeL Tools · Obeid et al. (2020)](https://aclanthology.org/2020.lrec-1.868.pdf) · [image](camel.png) | I compared two CAMeL Tools analyzers with Stanza on the same 20 excerpts. |
+| 3 | [BERT disambiguation](https://camel-tools.readthedocs.io/en/latest/api/disambig/bert.html) · [image](disambig.png) | I used context to choose a morphological analysis for each word, then counted verbs and first-person forms. |
+| 3 | [NRC VAD · Mohammad (2018)](https://aclanthology.org/P18-1017.pdf) · [image](nrc.png) | Valence measures how pleasant a word feels. I averaged the scores for matched words using the Arabic translations. |
+| 3 | [TF-IDF weights](https://scikit-learn.org/1.5/modules/generated/sklearn.feature_extraction.text.TfidfTransformer.html) · [image](tfidf.png) | I used 1 + ln(count) for terms that appeared, smoothed IDF and L2 normalization. |
+| 3 | [AraBERT · Antoun et al. (2020)](https://aclanthology.org/2020.osact-1.2.pdf) · [image](arabert.png) | I used the [v0.2 checkpoint](https://huggingface.co/aubmindlab/bert-base-arabertv02) as a frozen encoder. |
+| 4 | [Histogram gradient boosting](https://scikit-learn.org/1.5/modules/generated/sklearn.ensemble.HistGradientBoostingClassifier.html) · [image](boost.png) | I trained HistGradientBoostingClassifier for 300 rounds. I tried learning rates of 0.05 and 0.10 with 15 or 31 leaves per tree. Validation selected 0.05 and 15 leaves. |
+| 4 | [XGBoost · Chen and Guestrin (2016)](https://arxiv.org/pdf/1603.02754) · [image](xgb.png) | Task 4.2 lists XGBoost as an example. I used scikit-learn’s histogram gradient boosting. XGBoost has no score in my results. |
+| 4 | [Decision tree](https://scikit-learn.org/1.5/modules/generated/sklearn.tree.DecisionTreeClassifier.html) · [image](tree.png) | I tested depths of 4, 8 and unlimited depth. The selected tree used depth 4 and at least 20 samples per leaf. |
+| 4 | [Nearest neighbors](https://scikit-learn.org/1.5/modules/generated/sklearn.neighbors.KNeighborsClassifier.html) · [image](knn.png) | I compared 5, 15 and 45 neighbors on the five features. The selected model used 5 equal votes. |
+| 4 | [RBF support vector machine](https://scikit-learn.org/1.5/modules/generated/sklearn.svm.SVC.html) · [image](svm.png) | I varied C, the penalty for errors. On the five features, validation selected C = 0.5. |
+| 4 | [Random forest](https://scikit-learn.org/1.5/modules/generated/sklearn.ensemble.RandomForestClassifier.html) · [image](forest.png) | I trained 300 trees and tuned depth and minimum leaf size. The selected forest required at least five samples per leaf. |
+| 4 | [Multinomial Naive Bayes](https://scikit-learn.org/1.5/modules/generated/sklearn.naive_bayes.MultinomialNB.html) · [image](naive.png) | I used this baseline with nonnegative TF-IDF values. |
+| 4 | [PCA projection](https://scikit-learn.org/1.5/modules/generated/sklearn.decomposition.PCA.html) · [image](pca.png) | I used PCA to display all five features in two dimensions. The classifiers still used all five inputs. |
+| 4 | [Class weights](https://scikit-learn.org/1.5/modules/generated/sklearn.utils.class_weight.compute_class_weight.html) · [image](weights.png) | I compared six approaches with logistic regression. With 1,799 human and 7,196 AI training texts, the weights were 2.5 and 0.625. On the five features, KNN used equal votes and the other five models used class weights. |
+| 4 | [Dropout · Srivastava et al. (2014)](https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf) · [image](dropout.png) | During training, I randomly switched off some hidden activations to reduce overfitting. I disabled dropout for evaluation. |
+| 4 | [F1 score](https://scikit-learn.org/1.5/modules/generated/sklearn.metrics.f1_score.html) · [image](metrics.png) | I calculated F1 for each class and averaged the two scores equally to get macro F1. |
+| 5 | [Bootstrap intervals](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html) · [image](bootstrap.png) | I resampled abstracts 1,000 times for each model. For the paired comparison below, I resampled whole papers 2,000 times. I used NumPy for both calculations. |
+| 5 | [Exact McNemar test](https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html) · [image](mcn.png) | I counted the cases where only one model was correct and ran an exact binomial test with SciPy. This reference explains the test. |
+| 5 | [Permutation importance](https://scikit-learn.org/1.5/modules/generated/sklearn.inspection.permutation_importance.html) · [image](perm.png) | I shuffled one feature at a time and measured how much validation macro F1 dropped. |

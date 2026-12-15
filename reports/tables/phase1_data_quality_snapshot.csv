@@ -1,7 +1,8 @@
 check,count
-Null values,0
-Empty strings,0
-Whitespace-only,0
-Duplicate source rows,0
-Human/AI label conflicts,0
-Punctuation-only records,4
+Missing texts,0
+Empty texts,0
+Whitespace-only texts,0
+Duplicate papers,0
+Texts repeated in more than one row,1
+Texts with both labels (Human and AI),0
+Punctuation-only texts,4
