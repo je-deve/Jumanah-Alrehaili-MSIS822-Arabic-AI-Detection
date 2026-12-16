@@ -29,7 +29,7 @@ Each source paper has five related text rows, kept in a single split.
 - `f4_whitespace_ratio`: whitespace chars / all raw chars.
 - `f26_comma_count`: occurrences of Arabic+Western comma in raw text.
 
-## Phase 3 feature table (`data/processed/phase3_five_features.csv.gz`)
+## Phase 3 feature table (`data/processed/phase3_five_features.csv`)
 One row per valid text (12,866 rows; the 4 punctuation-only texts are excluded).
 Metadata: `source_row_id`, `source_column`, `generator`, `split`, `label`.
 
@@ -43,7 +43,7 @@ Metadata: `source_row_id`, `source_column`, `generator`, `split`, `label`.
 
 `camel_counts.csv` stores these F48 and F70 counts by record ID. The examples column shows up to five first-person words for inspection.
 
-## Phase 3 text representations (`data/processed/representations/`, not in Git)
+## Phase 3 text representations (`data/processed/representations/`; TF-IDF files and row IDs are in Git, BERT `.npy` vectors are not)
 - `tfidf_{train,validation,test}.npz`: sparse TF-IDF (words + 2-word n-grams, `normalized_text`, 10,000 terms, fit on train); `tfidf_vectorizer.joblib`.
 - `{arabert,camelbert,arbert,arabicbert,xlmr}_{train,validation,test}.npy`: 768-d mean-pooled embeddings of each BERT model.
 - `arabert_cls_{train,validation,test}.npy`: 768-d AraBERT [CLS] vectors.

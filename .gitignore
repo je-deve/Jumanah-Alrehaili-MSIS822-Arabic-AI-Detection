@@ -8,12 +8,14 @@ __pycache__/
 .env*
 
 # Generated data (recreated by python -m src.pipeline)
+# Kept: phase1 labels, phase2 preprocessed text, phase3 features, CAMeL counts, TF-IDF matrices.
+# Left out (large, recreated on Colab): BERT embeddings.
 data/processed/*.parquet
 data/processed/*.csv.gz
-data/processed/*.json
-data/processed/representations/
-# The final Phase 3 feature table is kept (small, numeric)
-!data/processed/phase3_five_features.csv.gz
+data/processed/representations/*.npy
+
+# Report drafts stay off GitHub
+reports/*.docx
 
 # Trained models
 models/*.pkl

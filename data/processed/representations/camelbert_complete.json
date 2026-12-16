@@ -1,0 +1,21 @@
+{
+  "model": "CAMeL-Lab/bert-base-arabic-camelbert-msa",
+  "pooling": "attention-mask mean pooling",
+  "max_length": 256,
+  "device": "cpu",
+  "fitted_on_labels": false,
+  "splits": {
+    "train": {
+      "rows": 8995,
+      "hidden_size": 768
+    },
+    "validation": {
+      "rows": 1941,
+      "hidden_size": 768
+    },
+    "test": {
+      "rows": 1930,
+      "hidden_size": 768
+    }
+  }
+}

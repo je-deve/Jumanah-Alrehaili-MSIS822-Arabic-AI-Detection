@@ -47,7 +47,7 @@ from .visualization import (
 )
 
 # Phase 3 checkpoint, so an interrupted run continues where it stopped.
-PROGRESS_FILE = "phase3_progress.csv.gz"
+PROGRESS_FILE = "phase3_progress.csv"
 PROGRESS_META = "phase3_progress_manifest.json"
 FEATURE_VERSION = "F4-F26-F48-F70-F92-v3-mwt"
 

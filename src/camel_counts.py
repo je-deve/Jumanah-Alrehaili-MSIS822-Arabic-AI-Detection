@@ -3,7 +3,6 @@
 CAMeL Tools runs in its own environment:  <camel python> -m src.camel_counts
 """
 import csv
-import gzip
 import re
 from pathlib import Path
 
@@ -43,7 +42,7 @@ def count_words(words):
 
 def read_texts():
     """(record_id, morph_text) for every valid abstract."""
-    with gzip.open(FOLDER / "phase2_preprocessed_dataset.csv.gz", "rt", encoding="utf8") as file:
+    with open(FOLDER / "phase2_preprocessed_dataset.csv", encoding="utf-8-sig", newline="") as file:
         return [(row["source_row_id"] + "::" + row["source_column"], row["morph_text"])
                 for row in csv.DictReader(file) if row["is_valid_text"] == "True"]
 

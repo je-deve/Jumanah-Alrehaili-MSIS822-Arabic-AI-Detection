@@ -17,21 +17,21 @@ def verify(root):
     reps = processed / "representations"
     raw = dp.load_raw_dataset(root / "data/raw")
     labeled = dp.attach_heldout_split(dp.build_labeled_dataframe(raw), seed=42)
-    saved = pd.read_csv(processed / "phase1_labeled_dataset.csv.gz", keep_default_na=False)
+    saved = pd.read_csv(processed / "phase1_labeled_dataset.csv", keep_default_na=False)
     pd.testing.assert_frame_equal(labeled.reset_index(drop=True), saved, check_dtype=False)
     assert saved.groupby("source_row_id").split.nunique().max() == 1
     assert saved.groupby("text").split.nunique().max() == 1
     print("1. Raw labels and grouped split match:", len(saved))
-    data = pd.read_csv(processed / "phase2_preprocessed_dataset.csv.gz", keep_default_na=False)
+    data = pd.read_csv(processed / "phase2_preprocessed_dataset.csv", keep_default_na=False)
     expected = dp.process_dataframe(saved, root / "data/external/arabic_stopwords_spacy.txt")
     pd.testing.assert_frame_equal(expected, data[expected.columns], check_dtype=False)
     valid = data.loc[data.is_valid_text].reset_index(drop=True)
     print("2. All preprocessing columns match. Valid texts:", len(valid))
-    features = pd.read_csv(processed / "phase3_five_features.csv.gz")
+    features = pd.read_csv(processed / "phase3_five_features.csv")
     keys = ["source_row_id", "source_column", "label", "split", "generator"]
     pd.testing.assert_frame_equal(features[keys], valid[keys])
     ids = valid.source_row_id.astype(str) + "::" + valid.source_column
-    checkpoint = pd.read_csv(processed / "phase3_progress.csv.gz").set_index("record_id")
+    checkpoint = pd.read_csv(processed / "phase3_progress.csv").set_index("record_id")
     camel = pd.read_csv(processed / "camel_counts.csv").set_index("record_id")
     assert camel.index.is_unique and set(camel.index) == set(ids)
     for name in dp.ASSIGNED_FEATURES:

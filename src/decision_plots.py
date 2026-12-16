@@ -37,7 +37,7 @@ CORNER_NAMES = ["A   Human", "B   OpenAI", "C   Llama"]
 
 def training_features():
     """The five features of the training abstracts, in the same row order as the saved matrices."""
-    features = pd.read_csv(ROOT / "data/processed/phase3_five_features.csv.gz")
+    features = pd.read_csv(ROOT / "data/processed/phase3_five_features.csv")
     features.index = features.source_row_id.astype(str) + "::" + features.source_column
     ids = pd.read_csv(REPRESENTATIONS / "row_ids_train.csv").record_id
     train = features.loc[ids]

@@ -89,7 +89,7 @@ def check_diagnostics(predictions, sizes):
 
 
 def main():
-    features = pd.read_csv(ROOT / "data/processed/phase3_five_features.csv.gz")
+    features = pd.read_csv(ROOT / "data/processed/phase3_five_features.csv")
     predictions = pd.read_csv(TABLES / "phase4_test_predictions.csv")
     train = features[features.split == "train"]
     compare_counts(train)
